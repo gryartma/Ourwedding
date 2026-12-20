@@ -1,0 +1,1561 @@
+
+/* =========================================
+   1. GLOBAL STYLE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #955B64;
+    font-family: 'EB Garamond', serif;
+}
+
+
+/* =========================================
+   2. COVER PAGE
+========================================= */
+
+.cover-page {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/cover.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   3. COVER CONTENT
+========================================= */
+
+.cover-content {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7% 6%;
+
+    transform: translateY(8%);
+}
+
+
+/* =========================================
+   4. WEDDING TITLE
+========================================= */
+
+.cover-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: 'Playfair Display', serif;
+    color: #C8AE7D;
+
+    text-align: center;
+    transform: translate(2px, 10px);
+    margin-bottom: 32%;
+}
+
+.cover-title span {
+    font-size: 3.2cqw;
+    font-weight: 500;
+    letter-spacing: 0.8cqw;
+    line-height: 1.5;
+}
+
+.cover-title h2 {
+    font-size: 5.2cqw;
+    font-weight: 500;
+    letter-spacing: 0.5cqw;
+    line-height: 1.2;
+}
+
+
+/* =========================================
+   5. COUPLE NAMES
+========================================= */
+
+.couple-names {
+    width: 82%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.couple-names h1 {
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 13.5cqw;
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    color: #692F40;
+
+    text-shadow:
+        0px 1px 0px rgba(255, 255, 255, 0.60),
+        0px 2px 1px rgba(105, 47, 64, 0.18),
+        1px 3px 3px rgba(65, 25, 38, 0.20);
+}
+
+.couple-names {
+    width: 82%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    transform: translate(-3px, -90px);
+}
+
+
+/* =========================================
+   6. AMPERSAND
+========================================= */
+
+.ampersand {
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 8.8cqw;
+    font-weight: 400;
+
+    line-height: 1;
+
+    color: #B08D57;
+
+    margin: 0.6cqw 0;
+}
+
+
+/* =========================================
+   7. WEDDING DATE
+========================================= */
+
+.cover-date {
+    font-family: 'EB Garamond', serif;
+
+    font-size: 3.2cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.8cqw;
+    line-height: 1.5;
+
+    color: #C8AE7D;
+
+    text-align: center;
+    white-space: nowrap;
+
+    margin-top: 8%;
+    transform: translate(-5px, -80px);
+}
+
+
+/* =========================================
+   8. OPEN INVITATION BUTTON
+========================================= */
+
+.open-invitation {
+    position: relative;
+
+    margin-top: 8%;
+
+    padding: 1.2cqw 4.5cqw;
+    font-size: 2.5cqw;
+
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+
+    letter-spacing: 0.5cqw;
+
+    transform: translateY(-5px);
+
+    color: #692F40;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    border: 1px solid #B08D57;
+    border-radius: 50px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.open-invitation:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+.open-invitation:active {
+    transform: translateY(2px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
+}
+
+
+/* =========================================
+   9. PAGE 2
+========================================= */
+
+.page-2 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   10. PAGE 2 CONTENT AREA
+========================================= */
+
+.page-2-content {
+    position: absolute;
+
+    top: 16%;
+    left: 14%;
+
+    width: 72%;
+    height: 64%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    text-align: center;
+
+    color: #692F40;
+}
+
+
+/* =========================================
+   11. PAGE 2 INTRO
+========================================= */
+
+.page-2-intro {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3cqw;
+    font-weight: 500;
+
+    line-height: 1.25;
+
+    text-align: justify;
+    text-align-last: center;
+
+    transform: translate(-6px, 110px);
+}
+
+
+/* =========================================
+   12. PAGE 2 RECIPIENT
+========================================= */
+
+.page-2-recipient {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    transform: translate(-5px, 30px);
+}
+
+.recipient-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.6cqw;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #692F40;
+
+    margin-bottom: 2%;
+}
+
+.recipient-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.4cqw;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    color: #692F40;
+}
+
+.recipient-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 4cqw;
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: #692F40;
+
+    margin-top: 1%;
+}
+
+
+/* =========================================
+   13. PAGE 2 CLOSING
+========================================= */
+
+.page-2-closing {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 2%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.9cqw;
+    font-weight: 500;
+
+    line-height: 1.25;
+
+    text-align: justify;
+    text-align-last: center;
+
+    color: #692F40;
+
+    transform: translate(-7px, -50px);
+}
+
+.page-2-closing p {
+    width: 100%;
+}
+
+
+/* =========================================
+   14. PAGE 2 DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    body {
+        min-height: 100svh;
+    }
+
+    .cover-page,
+    .page-2 {
+        width: min(100%, 480px, calc(100svh * 0.5625));
+
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   15. PAGE 2 MOBILE DISPLAY
+========================================= */
+
+@media (max-width: 599px) {
+
+    .cover-page,
+    .page-2 {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+
+/* =========================================
+   16. PAGE 3 - HOME
+========================================= */
+
+.page-3 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   17. PAGE 3 CONTENT
+========================================= */
+
+.page-3-content {
+    position: absolute;
+
+    top: 15%;
+    left: 14%;
+
+    width: 72%;
+    height: 70%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+
+    text-align: center;
+    color: #692F40;
+
+    transform: translateX(-6px);
+}
+
+
+/* =========================================
+   18. QURAN ARABIC
+========================================= */
+
+.quran-arabic {
+    width: 100%;
+
+    font-family: serif;
+    font-size: 5cqw;
+    font-weight: 500;
+
+    line-height: 2;
+    direction: rtl;
+
+    color: #692F40;
+
+    margin-bottom: 5%;
+}
+
+
+/* =========================================
+   19. QUOTE TEXT
+========================================= */
+
+.home-quote {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   20. QUOTE SOURCE
+========================================= */
+
+.home-source {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.9cqw;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+    color: #B08D57;
+
+    margin-top: 6%;
+}
+
+
+/* =========================================
+   21. QUOTE GROUPS
+========================================= */
+
+.home-quran,
+.home-literature {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.home-quran {
+    transform: translateY(20px);
+}
+
+.home-literature {
+    margin-top: 5%;
+}
+
+
+/* =========================================
+   22. PAGE 3 DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-3 {
+        width: min(100%, 480px, calc(100svh * 0.5625));
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   23. PAGE 3 MOBILE DISPLAY
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-3 {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+
+/* =========================================
+   24. PAGE 4 - PROFIL MEMPELAI
+========================================= */
+
+.page-4 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 24;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/page4.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   25. PAGE 4 CONTENT AREA
+========================================= */
+
+.page-4-content {
+    position: absolute;
+
+    top: 7%;
+    left: 14%;
+
+    width: 72%;
+    height: 86%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   26. KELOMPOK PEMBUKA
+========================================= */
+
+.couple-intro {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    transform: translate(0px, 90px);
+}
+
+
+/* ARABIC GREETING */
+
+.arabic-greeting {
+    width: 100%;
+
+    font-family: serif;
+    font-size: 3.8cqw;
+    font-weight: 500;
+
+    line-height: 1.8;
+
+    color: #692F40;
+}
+
+
+/* BISMILLAH */
+
+.bismillah {
+    width: 100%;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 5cqw;
+    font-weight: 400;
+
+    color: #B08D57;
+
+    margin-top: 2%;
+}
+
+
+/* COUPLE SUBTITLE */
+
+.couple-subtitle {
+    width: 100%;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2cqw;
+    font-weight: 500;
+
+    color: #692F40;
+
+    margin-top: 3%;
+}
+
+
+/* COUPLE DESCRIPTION */
+
+.couple-description {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    text-align: center;
+    color: #692F40;
+
+    margin-top: 3%;
+}
+
+
+/* =========================================
+   27. KELOMPOK MEMPELAI WANITA - AMALIA
+========================================= */
+
+.bride-profile {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-top: 5%;
+
+    /* PENGATURAN POSISI KELOMPOK AMALIA */
+    transform: translate(0px, 120px);
+}
+
+
+/* FOTO AMALIA */
+
+.bride-photo {
+    width: 55cqw;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* NAMA AMALIA */
+
+.bride-name {
+    width: 100%;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2cqw;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-top: 3%;
+}
+
+
+/* ORANG TUA AMALIA */
+
+.bride-parents {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.9cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-top: 1%;
+}
+
+
+/* =========================================
+   28. KELOMPOK PEMISAH
+========================================= */
+
+.couple-separator {
+    font-family: 'Great Vibes', cursive;
+    font-size: 7cqw;
+
+    line-height: 1;
+
+    color: #B08D57;
+
+    margin-top: 2%;
+
+    /* PENGATURAN POSISI PEMISAH */
+    transform: translate(0px, 130px);
+}
+
+
+/* =========================================
+   29. KELOMPOK MEMPELAI PRIA - GERRY
+========================================= */
+
+.groom-profile {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-top: 2%;
+
+    /* PENGATURAN POSISI KELOMPOK GERRY */
+    transform: translate(0px, 145px);
+}
+
+
+/* FOTO GERRY */
+
+.groom-photo {
+    width: 55cqw;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* NAMA GERRY */
+
+.groom-name {
+    width: 100%;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2cqw;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-top: 3%;
+}
+
+
+/* ORANG TUA GERRY */
+
+.groom-parents {
+    width: 100%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.9cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-top: 1%;
+}
+
+
+/* =========================================
+   30. PAGE 4 DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-4 {
+        width: min(100%, 480px);
+
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   31. PAGE 4 MOBILE DISPLAY
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-4 {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+/* =========================================
+   32. PAGE 5 - OUR JOURNEY
+========================================= */
+
+.page-5 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+
+/* =========================================
+   33. PAGE 5 CONTENT
+========================================= */
+
+.page-5-content {
+    position: absolute;
+
+    top: 9%;
+    left: 8%;
+
+    width: 84%;
+    height: 82%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   34. JOURNEY HEADING
+========================================= */
+
+.journey-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8%;
+
+    transform: translateY(70px);
+}
+
+.journey-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4cqw;
+    font-weight: 600;
+
+    color: #692F40;
+
+    line-height: 1.4;
+}
+
+.journey-heading p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 6cqw;
+
+    color: #B08D57;
+
+    margin-top: 1%;
+}
+
+
+/* =========================================
+   35. JOURNEY SLIDER
+========================================= */
+
+.journey-slider {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+
+overflow-x: auto;
+overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    touch-action: pan-x pan-y;
+}
+
+.journey-slider::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================
+   36. JOURNEY CARD
+========================================= */
+
+.journey-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+
+    height: fit-content;
+    min-height: 100%;
+
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 0 3% 20px;
+
+    text-align: center;
+    color: #692F40;
+
+    transform: translateY(60px);
+}
+
+
+/* =========================================
+   37. JOURNEY NUMBER
+========================================= */
+
+.journey-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1cqw;
+    font-weight: 600;
+
+    letter-spacing: 0.5cqw;
+
+    color: #B08D57;
+
+    margin-bottom: 3%;
+}
+
+
+/* =========================================
+   38. JOURNEY TITLE
+========================================= */
+
+.journey-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5cqw;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-bottom: 4%;
+}
+
+
+/* =========================================
+   39. JOURNEY QUOTE
+========================================= */
+
+.journey-quote {
+    width: 100%;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5cqw;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    color: #B08D57;
+
+    margin-bottom: 5%;
+}
+
+
+/* =========================================
+   40. JOURNEY DESCRIPTION
+========================================= */
+
+.journey-description {
+    width: 90%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 500;
+
+    line-height: 1.55;
+
+    text-align: justify;
+    text-align-last: center;
+
+    color: #692F40;
+
+    white-space: pre-line;
+
+    transform: translateX(-7px);
+}
+
+
+/* =========================================
+   41. JOURNEY NAVIGATION
+========================================= */
+
+.journey-navigation {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: auto;
+    padding-top: 5%;
+
+    transform: translateY(-50px);
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+
+/* PETUNJUK SWIPE */
+
+.journey-hint {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.2cqw;
+
+    color: #B08D57;
+
+    text-align: center;
+
+    background: transparent;
+}
+
+
+/* =========================================
+   42. JOURNEY DOTS
+========================================= */
+
+.journey-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3cqw;
+
+    margin-top: 3%;
+
+    font-size: 3.5cqw;
+    line-height: 1;
+
+    color: #B08D57;
+
+    background: transparent;
+}
+
+.journey-dots span {
+    opacity: 0.45;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.journey-dots span.active {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+
+/* =========================================
+   43. PAGE 5 DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-5 {
+        width: min(100%, 480px);
+
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   44. PAGE 5 MOBILE DISPLAY
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-5 {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+/* =========================================
+   45. PAGE 6 - COUNTDOWN
+========================================= */
+
+.page-6 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   46. COUNTDOWN CONTENT
+========================================= */
+
+.countdown-content {
+    position: absolute;
+
+    top: 30%;
+    left: 8%;
+
+    width: 84%;
+    height: 40%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   47. COUNTDOWN HEADING
+========================================= */
+
+.countdown-heading {
+    width: 100%;
+    text-align: center;
+
+    margin-bottom: 12%;
+}
+
+.countdown-heading p {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    letter-spacing: 0.4cqw;
+
+    color: #B08D57;
+}
+
+.countdown-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #692F40;
+
+    margin-top: 3%;
+}
+
+
+/* =========================================
+   48. COUNTDOWN TIMER
+========================================= */
+
+.countdown-timer {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    align-items: center;
+    text-align: center;
+
+    gap: 1%;
+    transform: translateX(-5px);
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-item span {
+    font-family: 'Playfair Display', serif;
+    font-size: 4cqw;
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    color: #692F40;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-item p {
+    font-family: 'EB Garamond', serif;
+    font-size: 2cqw;
+
+    letter-spacing: 0.2cqw;
+
+    color: #B08D57;
+
+    margin-top: 8%;
+}
+
+
+/* =========================================
+   49. COUNTDOWN DATE
+========================================= */
+
+.countdown-date {
+    width: 100%;
+    text-align: center;
+
+    margin-top: 12%;
+}
+
+.countdown-date p {
+    font-family: 'EB Garamond', serif;
+    font-size: 3cqw;
+
+    letter-spacing: 0.3cqw;
+
+    color: #692F40;
+}
+
+.countdown-date span {
+    display: block;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 6cqw;
+
+    color: #B08D57;
+
+    margin-top: 4%;
+}
+
+
+/* =========================================
+   50. PAGE 6 DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-6 {
+        width: min(100%, 480px);
+
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   51. PAGE 6 MOBILE DISPLAY
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-6 {
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+/* =========================================
+   PAGE 7 - WEDDING EVENT
+========================================= */
+
+.page-7 {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+/* EVENT CONTENT */
+.event-content {
+    position: absolute;
+    top: 22%;
+    left: 8%;
+    width: 84%;
+    height: 58%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #692F40;
+}
+
+/* EVENT HEADING */
+.event-heading {
+    width: 100%;
+    margin-bottom: 12%;
+}
+
+.event-heading p {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    letter-spacing: 0.4cqw;
+    color: #B08D57;
+}
+
+.event-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 6cqw;
+    font-weight: 500;
+    margin-top: 3%;
+    color: #692F40;
+}
+
+.event-heading span {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 3.5cqw;
+    letter-spacing: 0.2cqw;
+    margin-top: 5%;
+    color: #B08D57;
+}
+
+/* EVENT DETAILS */
+.event-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5cqw;
+}
+
+.event-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.8cqw;
+    font-weight: 500;
+    color: #692F40;
+}
+
+.event-time {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.8cqw;
+    margin-top: 2%;
+    color: #B08D57;
+}
+
+.event-divider {
+    width: 25%;
+    height: 1px;
+    background: #B08D57;
+}
+
+/* EVENT LOCATION */
+.event-location {
+    width: 100%;
+    margin-top: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.event-location p {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8cqw;
+    color: #692F40;
+}
+
+.event-location span {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    margin-top: 2%;
+    color: #B08D57;
+}
+
+/* GOOGLE MAPS BUTTON */
+.event-map-button {
+    display: inline-block;
+    margin-top: 7%;
+    padding: 3% 8%;
+    border: 1px solid #B08D57;
+    border-radius: 30px;
+    background: #692F40;
+    color: #FAF2DF;
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    letter-spacing: 0.1cqw;
+    text-decoration: none;
+    transition: 0.3s ease;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+/* DESKTOP DISPLAY */
+@media (min-width: 600px) {
+    .page-7 {
+        width: min(100%, 480px);
+        margin: 0 auto;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+}
+
+/* MOBILE DISPLAY */
+@media (max-width: 599px) {
+    .page-7 {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+}
