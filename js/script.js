@@ -1,18 +1,76 @@
 
 /* =========================================
-   1. OPEN INVITATION BUTTON
+   1. OPEN INVITATION BUTTON + MUSIC
 ========================================= */
 
 const openInvitationButton = document.getElementById("open-invitation");
 const page2 = document.getElementById("page-2");
+const weddingMusic = document.getElementById("weddingMusic");
 
-if (openInvitationButton && page2) {
+if (openInvitationButton) {
     openInvitationButton.addEventListener("click", function () {
-        page2.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+
+        // BUKA UNDANGAN
+        if (page2) {
+            page2.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        // PUTAR MUSIK
+        if (weddingMusic) {
+            weddingMusic.play().catch(function (error) {
+                console.warn("Musik belum dapat diputar:", error);
+            });
+        }
+
     });
+}
+
+
+/* =========================================
+   1B. MUSIC PLAY / PAUSE CONTROL
+========================================= */
+
+const musicToggle = document.getElementById("musicToggle");
+const musicIcon = document.getElementById("musicIcon");
+
+if (musicToggle && weddingMusic && musicIcon) {
+
+    // Kondisi awal: musik belum diputar
+    musicIcon.textContent = "▶";
+    musicToggle.setAttribute("aria-label", "Putar musik");
+
+    // Saat musik mulai diputar
+    weddingMusic.addEventListener("play", function () {
+        musicIcon.textContent = "♫";
+        musicToggle.setAttribute("aria-label", "Jeda musik");
+    });
+
+    // Saat musik dijeda
+    weddingMusic.addEventListener("pause", function () {
+        musicIcon.textContent = "▶";
+        musicToggle.setAttribute("aria-label", "Putar musik");
+    });
+
+    // Tombol Play / Pause
+    musicToggle.addEventListener("click", function () {
+
+        if (weddingMusic.paused) {
+
+            weddingMusic.play().catch(function (error) {
+                console.warn("Musik gagal diputar:", error);
+            });
+
+        } else {
+
+            weddingMusic.pause();
+
+        }
+
+    });
+
 }
 
 
@@ -364,6 +422,7 @@ if (rsvpForm) {
 
 }
 
+
 /* =========================================
    8. PAGE 11 - WEDDING WISHES
 ========================================= */
@@ -655,3 +714,47 @@ if (wishesForm) {
     loadWishes();
 
 }
+
+
+/* =========================================
+   SECTION 12 - LOVE GIFT
+   COPY BANK ACCOUNT
+========================================= */
+
+const giftCopyButtons = document.querySelectorAll(".gift-copy-button");
+
+giftCopyButtons.forEach((button) => {
+
+    button.addEventListener("click", async function () {
+
+        const accountNumber = this.dataset.account;
+
+        // Cek apakah nomor rekening sudah diisi
+        if (!accountNumber || accountNumber.trim() === "") {
+            alert("Nomor rekening belum ditambahkan.");
+            return;
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(accountNumber);
+
+            const originalText = this.textContent;
+
+            this.textContent = "Berhasil Disalin!";
+
+            setTimeout(() => {
+                this.textContent = originalText;
+            }, 2000);
+
+        } catch (error) {
+
+            alert("Gagal menyalin nomor rekening. Silakan salin secara manual.");
+
+            console.error("Copy rekening gagal:", error);
+
+        }
+
+    });
+
+});

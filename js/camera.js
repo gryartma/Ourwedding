@@ -59,15 +59,13 @@ let processedPhotoIds = new Set();
 ========================================= */
 
 const cameraFilters = {
-
     original: "none",
 
     "digi-vintage":
         "sepia(8%) saturate(88%) hue-rotate(8deg) contrast(94%) brightness(104%)",
 
     "digi-flash":
-        "sepia(8%) saturate(84%) hue-rotate(5deg) contrast(92%) brightness(90%)"
-
+        "brightness(105%) contrast(96%) saturate(92%) sepia(8%) hue-rotate(-3deg)"
 };
 
 
@@ -601,205 +599,159 @@ function applyDigiEffect(canvas, filterName) {
     }
 
 
-    /* =====================================
-       DIGI FLASH
-    ===================================== */
+    
+/* =====================================
+   DIGI FLASH - KODAK PORTRA 400
+===================================== */
 
-    if (filterName === "digi-flash") {
+if (filterName === "digi-flash") {
 
-        const centerX = width / 2;
-        const centerY = height / 2;
+    const centerX = width / 2;
+    const centerY = height / 2;
 
-        const grainNoise = new Float32Array(width * height);
+    const grainNoise = new Float32Array(width * height);
 
-        for (let i = 0; i < grainNoise.length; i++) {
-
-            grainNoise[i] = (Math.random() - 0.5) * 36;
-
-        }
-
-        for (let i = 0; i < pixels.length; i += 4) {
-
-            let r = pixels[i];
-            let g = pixels[i + 1];
-            let b = pixels[i + 2];
-
-            const originalBrightness = (r + g + b) / 3;
-
-            // Exposure -0.55
-            const exposure = Math.pow(2, -0.55);
-
-            r *= exposure;
-            g *= exposure;
-            b *= exposure;
-
-            // Contrast -8
-            const contrast = 0.92;
-
-            r = (r - 128) * contrast + 128;
-            g = (g - 128) * contrast + 128;
-            b = (b - 128) * contrast + 128;
-
-            // Highlights -42
-            const highlightMask =
-                Math.max(0, (originalBrightness - 130) / 125);
-
-            r -= 42 * highlightMask;
-            g -= 42 * highlightMask;
-            b -= 42 * highlightMask;
-
-            // Shadows +8
-            const shadowMask =
-                Math.max(0, (110 - originalBrightness) / 110);
-
-            r += 8 * shadowMask;
-            g += 8 * shadowMask;
-            b += 8 * shadowMask;
-
-            // Whites -32
-            const whiteMask =
-                Math.max(0, (originalBrightness - 205) / 50);
-
-            r -= 32 * whiteMask;
-            g -= 32 * whiteMask;
-            b -= 32 * whiteMask;
-
-            // Blacks +30
-            const blackMask =
-                Math.max(0, (75 - originalBrightness) / 75);
-
-            r += 30 * blackMask;
-            g += 30 * blackMask;
-            b += 30 * blackMask;
-
-            // Temperature and tint approximation
-            r -= 2;
-            g -= 1;
-            b += 2;
-
-            // Olive / teal shadow grading
-            r -= 4 * shadowMask;
-            g += 5 * shadowMask;
-            b += 7 * shadowMask;
-
-            // Green highlights
-            const greenHighlightMask =
-                Math.max(0, (originalBrightness - 150) / 105);
-
-            g += 2 * greenHighlightMask;
-
-            // Midtone grading
-            const midtoneMask =
-                Math.max(0, 1 - Math.abs(originalBrightness - 125) / 100);
-
-            r -= 1.5 * midtoneMask;
-            g += 2.5 * midtoneMask;
-            b += 1.5 * midtoneMask;
-
-            // Saturation -16
-            const gray =
-                0.299 * r + 0.587 * g + 0.114 * b;
-
-            const saturation = 0.84;
-
-            r = gray + (r - gray) * saturation;
-            g = gray + (g - gray) * saturation;
-            b = gray + (b - gray) * saturation;
-
-            // Olive matte wash
-            r += 2;
-            g += 5;
-            b += 1;
-
-            // Pixel position
-            const pixelIndex = i / 4;
-
-            const x = pixelIndex % width;
-            const y = Math.floor(pixelIndex / width);
-
-            const dx = (x - centerX) / centerX;
-            const dy = (y - centerY) / centerY;
-
-            // Flash center glow
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            const centerGlow =
-                Math.max(0, 1 - distance / 0.85);
-
-            const glow =
-                centerGlow * centerGlow * 22;
-
-            r += glow;
-            g += glow * 0.94;
-            b += glow * 0.82;
-
-            // Edge falloff and vignette
-            const normalizedDistance =
-                Math.sqrt(dx * dx + dy * dy) / Math.SQRT2;
-
-            const vignetteStart = 0.40;
-
-            const vignetteMask =
-                Math.max(
-                    0,
-                    (normalizedDistance - vignetteStart) /
-                    (1 - vignetteStart)
-                );
-
-            const edgeFalloff =
-                vignetteMask * vignetteMask * 0.45;
-
-            const vignette = 0.28 * vignetteMask;
-
-            const edgeFactor =
-                1 - edgeFalloff - vignette;
-
-            r *= edgeFactor;
-            g *= edgeFactor;
-            b *= edgeFactor;
-
-            // Bloom
-            const bloomMask =
-                Math.max(0, (originalBrightness - 175) / 80);
-
-            const bloom = bloomMask * 14;
-
-            r += bloom;
-            g += bloom;
-            b += bloom;
-
-            // Film grain
-            const grain = grainNoise[pixelIndex] * 0.55;
-
-            r += grain;
-            g += grain;
-            b += grain;
-
-            // Dust particles
-            const dustSeed =
-                (pixelIndex * 9301 + 49297) % 233280;
-
-            const dustRandom = dustSeed / 233280;
-
-            if (dustRandom > 0.997) {
-
-                r += 28;
-                g += 25;
-                b += 20;
-
-            }
-
-            pixels[i] = clamp(r);
-            pixels[i + 1] = clamp(g);
-            pixels[i + 2] = clamp(b);
-
-        }
-
-        ctx.putImageData(imageData, 0, 0);
-
+    for (let i = 0; i < grainNoise.length; i++) {
+        grainNoise[i] = (Math.random() - 0.5) * 18;
     }
 
+    for (let i = 0; i < pixels.length; i += 4) {
+
+        let r = pixels[i];
+        let g = pixels[i + 1];
+        let b = pixels[i + 2];
+
+        const originalBrightness = (r + g + b) / 3;
+
+        // Soft exposure lift
+        const exposure = Math.pow(2, 0.15);
+
+        r *= exposure;
+        g *= exposure;
+        b *= exposure;
+
+        // Gentle contrast
+        const contrast = 0.96;
+
+        r = (r - 128) * contrast + 128;
+        g = (g - 128) * contrast + 128;
+        b = (b - 128) * contrast + 128;
+
+        // Soft highlight roll-off
+        const highlightMask =
+            Math.max(0, (originalBrightness - 155) / 100);
+
+        r -= 12 * highlightMask;
+        g -= 12 * highlightMask;
+        b -= 12 * highlightMask;
+
+        // Lift shadows gently
+        const shadowMask =
+            Math.max(0, (100 - originalBrightness) / 100);
+
+        r += 10 * shadowMask;
+        g += 9 * shadowMask;
+        b += 7 * shadowMask;
+
+        // Soft whites
+        const whiteMask =
+            Math.max(0, (originalBrightness - 215) / 40);
+
+        r -= 8 * whiteMask;
+        g -= 8 * whiteMask;
+        b -= 8 * whiteMask;
+
+        // Slightly lifted blacks
+        const blackMask =
+            Math.max(0, (65 - originalBrightness) / 65);
+
+        r += 10 * blackMask;
+        g += 10 * blackMask;
+        b += 9 * blackMask;
+
+        // Warm Portra color balance
+        r += 3;
+        g += 1;
+        b -= 2;
+
+        // Subtle warm highlights
+        const warmHighlight =
+            Math.max(0, (originalBrightness - 145) / 110);
+
+        r += 2 * warmHighlight;
+        g += 1 * warmHighlight;
+
+        // Soft muted saturation
+        const gray =
+            0.299 * r + 0.587 * g + 0.114 * b;
+
+        const saturation = 0.92;
+
+        r = gray + (r - gray) * saturation;
+        g = gray + (g - gray) * saturation;
+        b = gray + (b - gray) * saturation;
+
+        // Soft direct flash glow
+        const pixelIndex = i / 4;
+
+        const x = pixelIndex % width;
+        const y = Math.floor(pixelIndex / width);
+
+        const dx = (x - centerX) / centerX;
+        const dy = (y - centerY) / centerY;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        const centerGlow =
+            Math.max(0, 1 - distance / 1.15);
+
+        const glow =
+            centerGlow * centerGlow * 14;
+
+        r += glow;
+        g += glow * 0.96;
+        b += glow * 0.88;
+
+        // Very subtle edge falloff
+        const normalizedDistance =
+            Math.sqrt(dx * dx + dy * dy) / Math.SQRT2;
+
+        const vignetteMask =
+            Math.max(0, (normalizedDistance - 0.65) / 0.35);
+
+        const edgeFactor =
+            1 - vignetteMask * vignetteMask * 0.10;
+
+        r *= edgeFactor;
+        g *= edgeFactor;
+        b *= edgeFactor;
+
+        // Gentle highlight bloom
+        const bloomMask =
+            Math.max(0, (originalBrightness - 185) / 70);
+
+        const bloom = bloomMask * 7;
+
+        r += bloom;
+        g += bloom;
+        b += bloom;
+
+        // Fine film grain
+        const grain = grainNoise[pixelIndex] * 0.35;
+
+        r += grain;
+        g += grain;
+        b += grain;
+
+        pixels[i] = clamp(r);
+        pixels[i + 1] = clamp(g);
+        pixels[i + 2] = clamp(b);
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+
 }
+
 
 
 /* =========================================

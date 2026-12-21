@@ -290,6 +290,44 @@ body {
     text-align: center;
     color: #692F40;
 }
+/* =========================================
+   PAGE 2 MAIN TITLE
+========================================= */
+
+.page-2-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.page-2-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+
+    color: #692F40;
+}
+
+.page-2-title p {
+    font-family: 'Stalemate', serif;
+    font-size: 6.6cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #B08D57;
+}
 
 
 /* =========================================
@@ -452,7 +490,7 @@ body {
 .page-3-content {
     position: absolute;
 
-    top: 15%;
+    top: 9%;
     left: 14%;
 
     width: 72%;
@@ -468,7 +506,40 @@ body {
 
     transform: translateX(0px);
 }
+/* =========================================
+   PAGE 3 HEADING
+========================================= */
 
+.page-3-heading {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.page-3-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+
+    color: #692F40;
+}
+
+.page-3-heading p {
+    font-family: 'Stalemate', serif;
+    font-size: 5cqw;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: #B08D57;
+}
 
 /* =========================================
    18. QURAN ARABIC
@@ -639,8 +710,8 @@ body {
 .arabic-greeting {
     width: 100%;
 
-    font-family: serif;
-    font-size: 3.8cqw;
+    font-family: 'Stalemate', cursive;
+    font-size: 4cqw;
     font-weight: 500;
 
     line-height: 1.8;
@@ -1010,7 +1081,7 @@ body {
     line-height: 1.4;
     color: #B08D57;
 
-    margin-bottom: 5%;
+    margin-bottom: 1%;
 }
 
 
@@ -1184,14 +1255,6 @@ body {
 }
 
 .countdown-heading p {
-    font-family: 'EB Garamond', serif;
-    font-size: 2.8cqw;
-    letter-spacing: 0.4cqw;
-
-    color: #B08D57;
-}
-
-.countdown-heading h2 {
     font-family: 'Playfair Display', serif;
     font-size: 5cqw;
     font-weight: 500;
@@ -1200,6 +1263,20 @@ body {
     color: #692F40;
 
     margin-top: 3%;
+}
+
+.countdown-heading h2 {
+    display: block;
+
+    font-family: 'Stalemate', cursive;
+    font-size: 4.5cqw;
+    font-weight: 400;
+    font-style: normal;
+
+    letter-spacing: 0.4cqw;
+    line-height: 1.4;
+
+    color: #B08D57;
 }
 
 
@@ -1354,8 +1431,8 @@ body {
 }
 
 .event-heading p {
-    font-family: 'EB Garamond', serif;
-    font-size: 2.8cqw;
+    font-family: 'Stalemate', serif;
+    font-size: 6cqw;
     letter-spacing: 0.4cqw;
 
     color: #B08D57;
@@ -1452,24 +1529,54 @@ body {
     display: inline-block;
 
     margin-top: 7%;
-    padding: 3% 8%;
-
-    border: 1px solid #B08D57;
-    border-radius: 30px;
-
-    background: #692F40;
-    color: #FAF2DF;
+    padding: 2% 6%;
 
     font-family: 'EB Garamond', serif;
-    font-size: 3.2cqw;
+    font-size: 3cqw;
+    font-weight: 600;
     letter-spacing: 0.1cqw;
 
-    text-decoration: none;
-    transition: 0.3s ease;
+    color: #C8AE7D;
 
-    cursor: default;
-    pointer-events: none;
-    opacity: 0.65;
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    border: 1px solid #B08D57;
+    border-radius: 50px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.event-map-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+.event-map-button:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
 }
 
 
@@ -1815,7 +1922,10 @@ body {
     border-color: #692F40;
 }
 
-/* TOMBOL */
+/* =========================================
+   RSVP SUBMIT BUTTON
+========================================= */
+
 #rsvpSubmit {
     display: block;
     width: 80%;
@@ -1823,23 +1933,52 @@ body {
 
     padding: 1%;
 
-    border: none;
-    border-radius: 1.2cqw;
-
-    background: #692F40;
-    color: #FAF2DF;
-
     font-family: 'EB Garamond', serif;
     font-size: 2.4cqw;
+    font-weight: 600;
+    letter-spacing: 0.3cqw;
+
+    color: #C8AE7D;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    border: 1px solid #B08D57;
+    border-radius: 50px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
 
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.25s ease;
 
     transform: translateY(19px);
 }
 
 #rsvpSubmit:hover {
-    background: #B08D57;
+    transform: translateY(17px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+#rsvpSubmit:active {
+    transform: translateY(20px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
 }
 
 /* PESAN */
@@ -1907,8 +2046,8 @@ body {
 }
 
 .wishes-heading > p {
-    font-family: 'EB Garamond', serif;
-    font-size: 2.8cqw;
+    font-family: 'Stalemate', serif;
+    font-size: 5cqw;
     letter-spacing: 0.5cqw;
 
     color: #B08D57;
@@ -2010,26 +2149,55 @@ body {
 /* WISHES BUTTON */
 
 #wishesSubmit {
+    display: block;
     width: 69.113%;
     margin: 0.922% auto 0;
-    padding: 2.304%;
+    padding: 1.5% 2%;
 
     border: 1px solid #B08D57;
-    border-radius: 1.382cqw;
+    border-radius: 50px;
 
-    background: #692F40;
-    color: #FAF2DF;
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    color: #C8AE7D;
 
     font-family: 'EB Garamond', serif;
-    font-size: 2.949cqw;
-    letter-spacing: 0.184cqw;
+    font-size: 2.6cqw;
+    font-weight: 600;
+    letter-spacing: 0.25cqw;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
 
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.25s ease;
 }
 
-#wishesSubmit:hover {
-    background: #B08D57;
+#wishesSubmit:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+#wishesSubmit:active:not(:disabled) {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
 }
 
 #wishesSubmit:disabled {
@@ -2171,4 +2339,817 @@ body {
         max-width: none;
         margin: 0;
     }
+}
+
+/* =========================================
+   SECTION 12 - LOVE GIFT
+========================================= */
+
+.page-12 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+
+    margin: 0 auto;
+
+    background-image: url('../assets/frames/main.jpeg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    container-type: inline-size;
+
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+}
+
+
+/* =========================================
+   GIFT CONTENT
+========================================= */
+
+.page-12-content {
+    position: absolute;
+
+    top: 10%;
+    left: 9%;
+
+    width: 82%;
+    height: 86%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+}
+
+.page-12-content::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================
+   GIFT HEADING
+========================================= */
+
+.gift-heading {
+    width: 100%;
+    margin-bottom: 5%;
+    flex-shrink: 0;
+}
+
+.gift-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5cqw;
+    font-weight: 400;
+    font-style: italic;
+
+    color: #692F40;
+
+    margin-bottom: 4%;
+}
+
+.gift-heading p {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.5cqw;
+    line-height: 1.6;
+
+    color: #692F40;
+
+    max-width: 85%;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   GIFT ACCOUNT
+========================================= */
+
+.gift-account {
+    width: 100%;
+    padding: 2% 0;
+
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.gift-account h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.2cqw;
+    font-weight: 500;
+
+    color: #692F40;
+
+    margin-bottom: 1%;
+}
+
+.gift-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+
+    color: #B08D57;
+
+    margin-bottom: 1%;
+}
+
+.gift-account-number {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.8cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+    color: #692F40;
+
+    margin-bottom: 1%;
+}
+
+.gift-owner {
+    font-family: 'EB Garamond', serif;
+    font-size: 3cqw;
+
+    color: #692F40;
+
+    margin-bottom: 1cqw;
+}
+
+
+/* GIFT COPY BUTTON */
+
+/* GIFT COPY BUTTON */
+
+.gift-copy-button {
+    display: block;
+    width: 35%;
+    margin: 1.5% auto 0;
+    padding: 1.2% 1.5%;
+
+    border: 1px solid #B08D57;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    color: #C8AE7D;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.4cqw;
+    font-weight: 600;
+    letter-spacing: 0.2cqw;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.gift-copy-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+.gift-copy-button:active:not(:disabled) {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
+}
+
+.gift-copy-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   GOLD DIVIDER
+========================================= */
+
+.gift-divider {
+    width: 55%;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: #B08D57;
+    opacity: 0.7;
+
+    margin: 2% auto;
+}
+
+
+/* =========================================
+   DESKTOP DISPLAY
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-12 {
+        width: min(100%, 480px);
+        margin: 0 auto;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-12 {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .page-12-content {
+        top: 8%;
+        left: 8%;
+
+        width: 84%;
+        height: 86%;
+    }
+
+    .gift-heading {
+        margin-bottom: 5%;
+    }
+
+    .gift-heading h2 {
+        font-size: 8cqw;
+    }
+
+    .gift-heading p {
+        font-size: 3.5cqw;
+        line-height: 1.5;
+    }
+
+    .gift-account {
+        padding: 4% 0;
+    }
+
+    .gift-account h3 {
+        font-size: 5cqw;
+    }
+
+    .gift-label {
+        font-size: 3.3cqw;
+    }
+
+    .gift-account-number {
+        font-size: 4.2cqw;
+    }
+
+    .gift-owner {
+        font-size: 3.5cqw;
+    }
+
+    .gift-copy-button {
+        font-size: 3.3cqw;
+    }
+
+    .gift-divider {
+        width: 50%;
+        margin: 2% auto;
+    }
+
+    .gift-closing {
+        margin-top: 4%;
+    }
+
+    .gift-closing p {
+        font-size: 3.7cqw;
+    }
+
+}
+
+/* =========================================
+   PAGE 13 - DOCUMENTATION
+========================================= */
+
+.page-13 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   PAGE 13 CONTENT
+========================================= */
+
+.page-13-content {
+    position: absolute;
+
+    top: 10%;
+    left: 12%;
+
+    width: 76%;
+    height: 80%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   CAMERA HEADING
+========================================= */
+
+.camera-heading {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.camera-eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 600;
+
+    letter-spacing: 0.65cqw;
+    color: #B08D57;
+
+    margin-bottom: 5%;
+}
+
+
+.camera-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 6.2cqw;
+    font-weight: 500;
+    font-style: italic;
+
+    line-height: 1.35;
+    color: #692F40;
+}
+
+
+.camera-divider {
+    width: 45%;
+    height: 1px;
+
+    background: #B08D57;
+    opacity: 0.8;
+
+    margin: 7% auto;
+}
+
+
+.camera-description {
+    width: 94%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3.5cqw;
+    font-weight: 400;
+
+    line-height: 1.65;
+    color: #692F40;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   CAMERA ACTION
+========================================= */
+
+.camera-action {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 12%;
+}
+
+
+.camera-button {
+    display: inline-block;
+
+    padding: 2.5% 5%;
+
+    border: 1px solid #B08D57;
+    border-radius: 2px;
+
+    background: #B08D57;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+    text-decoration: none;
+
+    color: #FFFFFF;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* CAMERA BUTTON */
+
+.camera-button {
+    display: inline-block;
+
+    padding: 1.5% 5%;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.6cqw;
+    font-weight: 600;
+    letter-spacing: 0.25cqw;
+
+    color: #C8AE7D;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    border: 1px solid #B08D57;
+    border-radius: 50px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65, 25, 38, 0.22);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.camera-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(176, 141, 87, 0.18),
+        0 3px 0 #D4B98F,
+        0 7px 12px rgba(65, 25, 38, 0.25);
+}
+
+.camera-button:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(176, 141, 87, 0.18),
+        0 1px 0 #D4B98F,
+        0 2px 4px rgba(65, 25, 38, 0.18);
+}
+
+
+.camera-note {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    font-style: italic;
+
+    color: #B08D57;
+
+    margin-top: 5%;
+}
+
+
+/* =========================================
+   PAGE 13 DESKTOP
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-13 {
+        width: min(100%, 480px);
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   PAGE 13 MOBILE
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-13 {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+}
+
+
+/* =========================================
+   PAGE 14 - CLOSING
+========================================= */
+
+.page-14 {
+    position: relative;
+
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+
+/* =========================================
+   PAGE 14 CONTENT
+========================================= */
+
+.page-14-content {
+    position: absolute;
+
+    top: 10%;
+    left: 12%;
+
+    width: 76%;
+    height: 80%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #692F40;
+}
+
+
+/* =========================================
+   CLOSING HEADING
+========================================= */
+
+.closing-heading {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.closing-eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 600;
+
+    letter-spacing: 0.65cqw;
+    color: #B08D57;
+
+    margin-bottom: 6%;
+}
+
+
+.closing-heading h2 {
+    width: 100%;
+
+    font-family: 'Stalemate', serif;
+    font-size: 5.8cqw;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.5;
+    color: #692F40;
+}
+
+
+.closing-divider {
+    width: 45%;
+    height: 1px;
+
+    background: #B08D57;
+    opacity: 0.8;
+
+    margin: 8% auto;
+}
+
+
+/* =========================================
+   CLOSING MESSAGE
+========================================= */
+
+.closing-message {
+    width: 94%;
+}
+
+
+.closing-message p {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.4cqw;
+    font-weight: 400;
+
+    line-height: 1.7;
+    text-align: center;
+
+    color: #692F40;
+}
+
+
+/* =========================================
+   CLOSING COUPLE
+========================================= */
+
+.closing-couple {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 13%;
+}
+
+
+.closing-with-love {
+    font-family: 'EB Garamond', serif;
+    font-size: 3cqw;
+    font-style: italic;
+
+    color: #692F40;
+}
+
+
+.closing-couple h3 {
+    font-family: 'Stalemate', cursive;
+    font-size: 12cqw;
+    font-weight: 400;
+
+    line-height: 1.3;
+    color: #692F40;
+
+    margin-top: 2%;
+}
+
+
+.closing-date {
+    font-family: 'EB Garamond', serif;
+    font-size: 3.2cqw;
+    font-weight: 600;
+
+    letter-spacing: 0.45cqw;
+    color: #B08D57;
+
+    margin-top: 3%;
+}
+
+
+/* =========================================
+   CLOSING FOOTER
+========================================= */
+
+.closing-footer {
+    width: 100%;
+
+    margin-top: 15%;
+}
+
+
+.closing-footer p {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    font-weight: 500;
+
+    line-height: 1.6;
+    color: #692F40;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   PAGE 14 DESKTOP
+========================================= */
+
+@media (min-width: 600px) {
+
+    .page-14 {
+        width: min(100%, 480px);
+        margin: 0 auto;
+
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.20);
+    }
+
+}
+
+
+/* =========================================
+   PAGE 14 MOBILE
+========================================= */
+
+@media (max-width: 599px) {
+
+    .page-14 {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+}
+/* =========================================
+   MUSIC CONTROL BUTTON
+========================================= */
+
+.music-toggle {
+    position: fixed;
+    right: 5%;
+    bottom: 5%;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #B08D57;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF 0%,
+        #FAF7F2 45%,
+        #EDE2D3 100%
+    );
+
+    color: #C8AE7D;
+    font-family: 'EB Garamond', serif;
+    font-size: 25px;
+
+    cursor: pointer;
+    z-index: 9999;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.95),
+        inset 0 -2px 3px rgba(176,141,87,.16),
+        0 2px 0 #D4B98F,
+        0 5px 9px rgba(65,25,38,.22);
+
+    transition: all .25s ease;
+}
+
+.music-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.music-toggle:active {
+    transform: translateY(1px);
 }
