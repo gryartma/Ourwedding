@@ -600,20 +600,16 @@ function applyDigiEffect(canvas, filterName) {
 
 
     
+
 /* =====================================
    DIGI FLASH - KODAK PORTRA 400
+   SOFT DIRECT FLASH
 ===================================== */
 
 if (filterName === "digi-flash") {
 
     const centerX = width / 2;
     const centerY = height / 2;
-
-    const grainNoise = new Float32Array(width * height);
-
-    for (let i = 0; i < grainNoise.length; i++) {
-        grainNoise[i] = (Math.random() - 0.5) * 18;
-    }
 
     for (let i = 0; i < pixels.length; i += 4) {
 
@@ -623,75 +619,67 @@ if (filterName === "digi-flash") {
 
         const originalBrightness = (r + g + b) / 3;
 
-        // Soft exposure lift
-        const exposure = Math.pow(2, 0.15);
+        // 1. Exposure lift
+        const exposure = Math.pow(2, 0.35);
 
         r *= exposure;
         g *= exposure;
         b *= exposure;
 
-        // Gentle contrast
-        const contrast = 0.96;
+        // 2. Soft contrast
+        const contrast = 0.98;
 
         r = (r - 128) * contrast + 128;
         g = (g - 128) * contrast + 128;
         b = (b - 128) * contrast + 128;
 
-        // Soft highlight roll-off
+        // 3. Gentle highlight protection
         const highlightMask =
-            Math.max(0, (originalBrightness - 155) / 100);
+            Math.max(0, (originalBrightness - 165) / 90);
 
-        r -= 12 * highlightMask;
-        g -= 12 * highlightMask;
-        b -= 12 * highlightMask;
+        r -= 9 * highlightMask;
+        g -= 9 * highlightMask;
+        b -= 9 * highlightMask;
 
-        // Lift shadows gently
+        // 4. Lift shadows
         const shadowMask =
-            Math.max(0, (100 - originalBrightness) / 100);
+            Math.max(0, (115 - originalBrightness) / 115);
 
-        r += 10 * shadowMask;
-        g += 9 * shadowMask;
-        b += 7 * shadowMask;
+        r += 12 * shadowMask;
+        g += 11 * shadowMask;
+        b += 10 * shadowMask;
 
-        // Soft whites
-        const whiteMask =
-            Math.max(0, (originalBrightness - 215) / 40);
-
-        r -= 8 * whiteMask;
-        g -= 8 * whiteMask;
-        b -= 8 * whiteMask;
-
-        // Slightly lifted blacks
+        // 5. Soft black lift
         const blackMask =
             Math.max(0, (65 - originalBrightness) / 65);
 
-        r += 10 * blackMask;
-        g += 10 * blackMask;
-        b += 9 * blackMask;
+        r += 6 * blackMask;
+        g += 6 * blackMask;
+        b += 5 * blackMask;
 
-        // Warm Portra color balance
+        // 6. Natural warm Portra tone
         r += 3;
         g += 1;
-        b -= 2;
+        b -= 1;
 
-        // Subtle warm highlights
+        // 7. Warm highlights
         const warmHighlight =
-            Math.max(0, (originalBrightness - 145) / 110);
+            Math.max(0, (originalBrightness - 140) / 115);
 
         r += 2 * warmHighlight;
         g += 1 * warmHighlight;
 
-        // Soft muted saturation
+        // 8. Natural muted saturation
         const gray =
             0.299 * r + 0.587 * g + 0.114 * b;
 
-        const saturation = 0.92;
+        const saturation = 0.96;
 
         r = gray + (r - gray) * saturation;
         g = gray + (g - gray) * saturation;
         b = gray + (b - gray) * saturation;
 
-        // Soft direct flash glow
+        // 9. Subtle soft flash glow
         const pixelIndex = i / 4;
 
         const x = pixelIndex % width;
@@ -703,41 +691,17 @@ if (filterName === "digi-flash") {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         const centerGlow =
-            Math.max(0, 1 - distance / 1.15);
+            Math.max(0, 1 - distance / 1.2);
 
         const glow =
-            centerGlow * centerGlow * 14;
+            centerGlow * centerGlow * 8;
 
         r += glow;
-        g += glow * 0.96;
-        b += glow * 0.88;
+        g += glow * 0.97;
+        b += glow * 0.92;
 
-        // Very subtle edge falloff
-        const normalizedDistance =
-            Math.sqrt(dx * dx + dy * dy) / Math.SQRT2;
-
-        const vignetteMask =
-            Math.max(0, (normalizedDistance - 0.65) / 0.35);
-
-        const edgeFactor =
-            1 - vignetteMask * vignetteMask * 0.10;
-
-        r *= edgeFactor;
-        g *= edgeFactor;
-        b *= edgeFactor;
-
-        // Gentle highlight bloom
-        const bloomMask =
-            Math.max(0, (originalBrightness - 185) / 70);
-
-        const bloom = bloomMask * 7;
-
-        r += bloom;
-        g += bloom;
-        b += bloom;
-
-        // Fine film grain
-        const grain = grainNoise[pixelIndex] * 0.35;
+        // 10. Very subtle film grain
+        const grain = (Math.random() - 0.5) * 2;
 
         r += grain;
         g += grain;

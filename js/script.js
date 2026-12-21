@@ -39,18 +39,18 @@ const musicIcon = document.getElementById("musicIcon");
 if (musicToggle && weddingMusic && musicIcon) {
 
     // Kondisi awal: musik belum diputar
-    musicIcon.textContent = "▶";
+    musicIcon.textContent = "♫";
     musicToggle.setAttribute("aria-label", "Putar musik");
 
     // Saat musik mulai diputar
     weddingMusic.addEventListener("play", function () {
-        musicIcon.textContent = "♫";
+        musicIcon.textContent = "Pause";
         musicToggle.setAttribute("aria-label", "Jeda musik");
     });
 
     // Saat musik dijeda
     weddingMusic.addEventListener("pause", function () {
-        musicIcon.textContent = "▶";
+        musicIcon.textContent = "♫";
         musicToggle.setAttribute("aria-label", "Putar musik");
     });
 
