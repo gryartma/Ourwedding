@@ -363,3 +363,295 @@ if (rsvpForm) {
     });
 
 }
+
+/* =========================================
+   8. PAGE 11 - WEDDING WISHES
+========================================= */
+
+const wishesForm = document.getElementById("wishesForm");
+
+if (wishesForm) {
+
+    const wishesName = document.getElementById("wishesName");
+    const wishesMessage = document.getElementById("wishesMessage");
+    const wishesCharCount = document.getElementById("wishesCharCount");
+    const wishesSubmit = document.getElementById("wishesSubmit");
+    const wishesStatus = document.getElementById("wishesStatus");
+    const wishesList = document.getElementById("wishesList");
+
+    let wishesRequestActive = false;
+
+    /* -------------------------------------
+       A. CHARACTER COUNTER
+    ------------------------------------- */
+
+    if (wishesMessage && wishesCharCount) {
+
+        wishesMessage.addEventListener("input", function () {
+            wishesCharCount.textContent = wishesMessage.value.length;
+        });
+
+    }
+
+
+    /* -------------------------------------
+       B. LOAD WISHES FROM GOOGLE SHEETS
+    ------------------------------------- */
+
+    function loadWishes() {
+
+        if (!wishesList) return;
+
+        wishesList.textContent = "";
+
+        const loadingText = document.createElement("p");
+        loadingText.className = "wishes-loading";
+        loadingText.textContent = "Memuat ucapan...";
+
+        wishesList.appendChild(loadingText);
+
+        const callbackName = "handleWishesResult";
+        const script = document.createElement("script");
+
+        let responseReceived = false;
+
+        function cleanup() {
+            delete window[callbackName];
+            script.remove();
+        }
+
+        window[callbackName] = function (response) {
+
+            if (responseReceived) return;
+            responseReceived = true;
+
+            cleanup();
+
+            wishesList.textContent = "";
+
+            if (
+                !response ||
+                !response.success ||
+                !Array.isArray(response.wishes)
+            ) {
+
+                const errorText = document.createElement("p");
+                errorText.className = "wishes-loading";
+                errorText.textContent = "Belum dapat memuat ucapan.";
+
+                wishesList.appendChild(errorText);
+                return;
+            }
+
+            if (response.wishes.length === 0) {
+
+                const emptyText = document.createElement("p");
+                emptyText.className = "wishes-loading";
+                emptyText.textContent = "Belum ada ucapan.";
+
+                wishesList.appendChild(emptyText);
+                return;
+            }
+
+            response.wishes.forEach(function (wish) {
+
+                const card = document.createElement("div");
+                card.className = "wishes-card";
+
+                const name = document.createElement("h4");
+                name.className = "wishes-card-name";
+                name.textContent = wish.name || "Tamu";
+
+                const date = document.createElement("p");
+                date.className = "wishes-card-date";
+                date.textContent = wish.date || "";
+
+                const message = document.createElement("p");
+                message.className = "wishes-card-message";
+                message.textContent = wish.message || "";
+
+                card.appendChild(name);
+                card.appendChild(date);
+                card.appendChild(message);
+
+                wishesList.appendChild(card);
+
+            });
+
+        };
+
+        script.onerror = function () {
+
+            if (responseReceived) return;
+            responseReceived = true;
+
+            cleanup();
+
+            wishesList.textContent = "";
+
+            const errorText = document.createElement("p");
+            errorText.className = "wishes-loading";
+            errorText.textContent = "Gagal menghubungkan ke server.";
+
+            wishesList.appendChild(errorText);
+
+        };
+
+        script.src =
+            GOOGLE_SCRIPT_URL +
+            "?action=wishes" +
+            "&callback=" + callbackName;
+
+        document.body.appendChild(script);
+
+    }
+
+
+    /* -------------------------------------
+       C. SUBMIT WISHES
+    ------------------------------------- */
+
+    wishesForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (wishesRequestActive) return;
+
+        const guestToken =
+            new URLSearchParams(window.location.search).get("tamu");
+
+        if (!guestToken) {
+
+            wishesStatus.textContent =
+                "Link undangan tidak valid. Gunakan link undangan pribadi.";
+
+            return;
+        }
+
+        const name = wishesName.value.trim();
+        const message = wishesMessage.value.trim();
+
+        if (!name || !message) {
+
+            wishesStatus.textContent =
+                "Mohon isi nama dan ucapan terlebih dahulu.";
+
+            return;
+        }
+
+        if (name.length > 100 || message.length > 500) {
+
+            wishesStatus.textContent =
+                "Nama atau ucapan melebihi batas karakter.";
+
+            return;
+        }
+
+        wishesRequestActive = true;
+
+        wishesSubmit.disabled = true;
+        wishesSubmit.textContent = "Mengirim...";
+        wishesStatus.textContent = "";
+
+        const callbackName = "handleWishResult";
+        const script = document.createElement("script");
+
+        let responseReceived = false;
+        let requestTimeout = null;
+
+        function cleanup() {
+
+            if (requestTimeout) {
+                clearTimeout(requestTimeout);
+            }
+
+            wishesRequestActive = false;
+
+            wishesSubmit.disabled = false;
+            wishesSubmit.textContent = "Kirim Ucapan";
+
+            delete window[callbackName];
+            script.remove();
+
+        }
+
+        window[callbackName] = function (response) {
+
+            if (responseReceived) return;
+            responseReceived = true;
+
+            if (response && response.success) {
+
+                wishesStatus.textContent =
+                    "Terima kasih! Ucapan berhasil dikirim.";
+
+                wishesForm.reset();
+
+                if (wishesCharCount) {
+                    wishesCharCount.textContent = "0";
+                }
+
+                cleanup();
+
+                loadWishes();
+
+            } else {
+
+                wishesStatus.textContent =
+                    response && response.message
+                        ? response.message
+                        : "Ucapan gagal dikirim.";
+
+                cleanup();
+
+            }
+
+        };
+
+        script.onerror = function () {
+
+            if (responseReceived) return;
+            responseReceived = true;
+
+            wishesStatus.textContent =
+                "Gagal menghubungkan ke server. Silakan coba kembali.";
+
+            cleanup();
+
+        };
+
+        const params = new URLSearchParams({
+            action: "saveWish",
+            token: guestToken,
+            name: name,
+            message: message,
+            callback: callbackName
+        });
+
+        script.src =
+            GOOGLE_SCRIPT_URL + "?" + params.toString();
+
+        document.body.appendChild(script);
+
+        requestTimeout = setTimeout(function () {
+
+            if (responseReceived) return;
+            responseReceived = true;
+
+            wishesStatus.textContent =
+                "Server tidak merespons. Silakan coba kembali.";
+
+            cleanup();
+
+        }, 20000);
+
+    });
+
+
+    /* -------------------------------------
+       D. LOAD WISHES WHEN PAGE OPENS
+    ------------------------------------- */
+
+    loadWishes();
+
+}

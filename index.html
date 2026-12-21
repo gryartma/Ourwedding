@@ -603,6 +603,125 @@
 </section>
 
 
+<!-- =========================================
+     PAGE 11 : UCAPAN & DOA
+========================================= -->
+
+<section class="page-11" id="wishes">
+
+    <div class="page-11-content">
+
+        <!-- JUDUL -->
+        <div class="wishes-heading">
+
+            <p>WEDDING WISHES</p>
+
+            <h2>Ucapan & Doa</h2>
+
+            <span>
+                Tuliskan doa dan harapan terbaik
+                untuk perjalanan baru kami.
+            </span>
+
+        </div>
+
+
+        <!-- FORM UCAPAN -->
+        <div class="wishes-form-container">
+
+            <form id="wishesForm">
+
+                <!-- NAMA -->
+                <div class="wishes-field">
+
+                    <label for="wishesName">
+                        Nama
+                    </label>
+
+                    <input
+                        type="text"
+                        id="wishesName"
+                        placeholder="Masukkan nama Anda"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- UCAPAN -->
+                <div class="wishes-field">
+
+                    <label for="wishesMessage">
+                        Ucapan & Doa
+                    </label>
+
+                    <textarea
+                        id="wishesMessage"
+                        placeholder="Tuliskan ucapan dan doa terbaik..."
+                        maxlength="500"
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <span class="wishes-character-count">
+                        <span id="wishesCharCount">0</span>/500
+                    </span>
+
+                </div>
+
+
+                <!-- TOMBOL KIRIM -->
+                <button
+                    type="submit"
+                    id="wishesSubmit"
+                >
+                    Kirim Ucapan
+                </button>
+
+
+                <!-- PESAN STATUS -->
+                <p id="wishesStatus"></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- DAFTAR UCAPAN -->
+        <div class="wishes-list-container">
+
+            <div class="wishes-list-heading">
+
+                <h3>Doa & Harapan</h3>
+
+                <p>
+                    Doa baik dari keluarga dan sahabat
+                    menjadi bagian indah dari hari kami.
+                </p>
+
+            </div>
+
+
+            <!-- UCAPAN DARI GOOGLE SHEETS -->
+            <div
+                class="wishes-list"
+                id="wishesList"
+                aria-live="polite"
+            >
+
+                <p class="wishes-loading">
+                    Memuat ucapan...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
     </main>
 
 
