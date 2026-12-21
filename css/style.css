@@ -1713,3 +1713,142 @@ body {
         margin: 0;
     }
 }
+
+
+/* =========================================
+   PAGE 9 - RSVP
+========================================= */
+
+.page-9 {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+
+    background-image: url("../assets/frames/main.jpeg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.page-9-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* JUDUL RSVP */
+.rsvp-heading {
+    width: 80%;
+    text-align: center;
+    padding-top: 12%;
+    transform: translateY(100px);
+}
+
+.rsvp-heading p {
+    font-family: 'Playfair Display', serif;
+    font-size: 5cqw;
+    color: #692F40;
+}
+
+.rsvp-heading span {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 2.5cqw;
+    color: #B08D57;
+    margin-top: 2%;
+    line-height: 1.5;
+}
+
+/* CONTAINER FORM */
+.rsvp-form-container {
+    position: absolute;
+    top: 35%;
+    left: 15%;
+    width: 70%;
+}
+
+/* FIELD */
+.rsvp-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12%;
+}
+
+/* LABEL */
+.rsvp-field label {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.8cqw;
+    color: #692F40;
+    margin-bottom: 1%;
+}
+
+/* INPUT DAN SELECT */
+.rsvp-field input,
+.rsvp-field select {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 1.5%;
+
+    border: 1px solid #B08D57;
+    border-radius: 1.2cqw;
+
+    background: rgba(250, 242, 223, 0.85);
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.5cqw;
+    color: #692F40;
+
+    outline: none;
+}
+
+.rsvp-field input:focus,
+.rsvp-field select:focus {
+    border-color: #692F40;
+}
+
+/* TOMBOL */
+#rsvpSubmit {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+
+    padding: 1%;
+
+    border: none;
+    border-radius: 1.2cqw;
+
+    background: #692F40;
+    color: #FAF2DF;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.4cqw;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    transform: translateY(19px);
+}
+
+#rsvpSubmit:hover {
+    background: #B08D57;
+}
+
+/* PESAN */
+#rsvpMessage {
+    margin-top: 2%;
+    text-align: center;
+
+    font-family: 'EB Garamond', serif;
+    font-size: 2.5cqw;
+    color: #692F40;
+     transform: translateY(19px);
+}

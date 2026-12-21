@@ -523,6 +523,86 @@
 
 </section>
 
+<!-- =========================================
+     PAGE 9 - RSVP
+========================================= -->
+
+<section class="page-9" id="rsvp">
+
+    <div class="page-9-content">
+
+        <!-- JUDUL -->
+        <div class="rsvp-heading">
+            <p>Konfirmasi Kehadiran</p>
+            <span>
+                Merupakan suatu kehormatan bagi kami apabila
+                Anda berkenan hadir.
+            </span>
+        </div>
+
+        <!-- FORM RSVP -->
+        <div class="rsvp-form-container">
+
+            <form id="rsvpForm">
+
+                <!-- NAMA -->
+                <div class="rsvp-field">
+                    <label for="rsvpName">Nama</label>
+                    <input
+                        type="text"
+                        id="rsvpName"
+                        placeholder="Masukkan nama Anda"
+                        required
+                    >
+                </div>
+
+                <!-- JUMLAH KEHADIRAN -->
+                <div class="rsvp-field">
+                    <label for="rsvpQuantity">
+                        Jumlah Kehadiran
+                    </label>
+                    <input
+                        type="number"
+                        id="rsvpQuantity"
+                        min="0"
+                        max="10"
+                        placeholder="Jumlah orang"
+                        required
+                    >
+                </div>
+
+                <!-- STATUS KEHADIRAN -->
+                <div class="rsvp-field">
+                    <label for="rsvpStatus">
+                        Konfirmasi Kehadiran
+                    </label>
+
+                    <select id="rsvpStatus" required>
+                        <option value="" disabled selected>
+                            Pilih konfirmasi
+                        </option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak Hadir">Tidak Hadir</option>
+                    </select>
+                </div>
+
+                <!-- TOMBOL -->
+                <button type="submit" id="rsvpSubmit">
+                    Kirim Konfirmasi
+                </button>
+
+                <!-- PESAN -->
+                <p id="rsvpMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
     </main>
 
 
