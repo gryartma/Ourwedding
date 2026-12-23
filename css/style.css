@@ -34,7 +34,7 @@ html {
 }
 
 body {
-    background-color: #955B64;
+    background-color: #ffe5db;
     font-family: 'EB Garamond', serif;
 }
 
@@ -49,7 +49,7 @@ body {
     aspect-ratio: 9 / 16;
     margin: 0 auto;
 
-    background-image: url("../assets/frames/cover.jpeg");
+    background-image: url("../assets/frames/cover.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -150,7 +150,7 @@ body {
     justify-content: center;
 
     text-align: center;
-    transform: translate(-3px, -120px);
+    transform: translate(-3px, -100px);
 }
 
 
@@ -186,7 +186,7 @@ body {
     white-space: nowrap;
 
     margin-top: 8%;
-    transform: translate(2px, -120px);
+    transform: translate(2px, -105px);
 }
 
 
@@ -204,7 +204,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.5cqw;
 
-    transform: translateY(-125px);
+    transform: translateY(-110px);
 
     color: #C8AE7D;
 
@@ -229,7 +229,7 @@ body {
 }
 
 .open-invitation:hover {
-    transform: translateY(-125px);
+    transform: translateY(-110px);
 
     box-shadow:
         inset 0 1px 3px rgba(255, 255, 255, 1),
@@ -239,7 +239,7 @@ body {
 }
 
 .open-invitation:active {
-    transform: translateY(-125px);
+    transform: translateY(-110px);
 
     box-shadow:
         inset 0 2px 4px rgba(176, 141, 87, 0.18),
@@ -259,7 +259,7 @@ body {
     aspect-ratio: 9 / 16;
     margin: 0 auto;
 
-    background-image: url("../assets/frames/main.jpeg");
+    background-image: url("../assets/frames/main.png");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -276,7 +276,7 @@ body {
 .page-2-content {
     position: absolute;
 
-    top: 16%;
+    top: 17%;
     left: 14%;
 
     width: 72%;
@@ -656,13 +656,13 @@ body {
     position: relative;
 
     width: min(100%, 480px);
-    aspect-ratio: 9 / 24;
+    aspect-ratio: 9 / 30;
     margin: 0 auto;
 
-    background-image: url("../assets/frames/page4.jpeg");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-image: url("../assets/frames/page4.png");
+background-size: 100% 100%;
+background-position: center;
+background-repeat: no-repeat;
 
     overflow: hidden;
     container-type: inline-size;
@@ -769,11 +769,35 @@ body {
     text-align: center;
 
     margin-top: 5%;
-    transform: translate(0px, 45px);
+    transform: translate(0px, 80px);
+}
+.groom-frame {
+    width: 45cqw;
+    aspect-ratio: 3 / 4;
+
+    border: 1.5px solid #B08D57;
+    border-radius: 50%;
+
+    padding: 3px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    box-shadow: 0 0 0 1px #C8AE7D;
+}
+
+.groom-photo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+    display: block;
 }
 
 .bride-photo {
-    width: 55cqw;
+    width: 45cqw;
     aspect-ratio: 1 / 1;
 
     object-fit: cover;
@@ -787,13 +811,13 @@ body {
 .bride-name {
     width: 100%;
     font-family: 'Stalemate', serif;
-    font-size: 9cqw;
+    font-size: 7cqw;
     font-weight: 50;
 
     line-height: 1.4;
     color: #692F40;
 
-    margin-top: 3%;
+    margin-top: 8%;
 }
 
 .bride-parents {
@@ -806,7 +830,7 @@ body {
     line-height: 1.4;
     color: #692F40;
 
-    margin-top: 1%;
+    margin-top: -1%;
 }
 
 
@@ -822,7 +846,7 @@ body {
     color: #B08D57;
 
     margin-top: 2%;
-    transform: translate(0px, 45px);
+    transform: translate(0px, 110px);
 }
 
 
@@ -839,33 +863,71 @@ body {
     text-align: center;
 
     margin-top: 2%;
-    transform: translate(0px, 45px);
+    transform: translate(0px, 135px);
 }
 
+
+/* =========================================
+   VINTAGE OVAL FRAME
+========================================= */
+
+.bride-frame,
+.groom-frame {
+    width: 45cqw;
+    aspect-ratio: 3 / 4;
+
+    border: 1.5px solid #B08D57;
+    border-radius: 50%;
+
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    box-shadow: 0 0 0 1px #C8AE7D;
+}
+
+
+/* =========================================
+   BRIDE & GROOM PHOTO
+========================================= */
+
+.bride-photo,
 .groom-photo {
-    width: 55cqw;
-    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: 100%;
 
     object-fit: cover;
     object-position: center;
 
     border: none;
-    border-radius: 0;
+    border-radius: 50%;
     box-shadow: none;
+
+    display: block;
 }
+
+
+/* =========================================
+   GROOM NAME
+========================================= */
 
 .groom-name {
     width: 100%;
 
     font-family: 'Stalemate', serif;
-    font-size: 9cqw;
+    font-size: 7cqw;
     font-weight: 50;
 
     line-height: 1.4;
     color: #692F40;
 
-    margin-top: 3%;
+    margin-top: 8%;
 }
+
+
+/* =========================================
+   GROOM PARENTS
+========================================= */
 
 .groom-parents {
     width: 100%;
@@ -877,7 +939,7 @@ body {
     line-height: 1.4;
     color: #692F40;
 
-    margin-top: 1%;
+    margin-top: -1%;
 }
 
 
@@ -2372,7 +2434,7 @@ body {
 .page-12-content {
     position: absolute;
 
-    top: 10%;
+    top: 15%;
     left: 9%;
 
     width: 82%;
@@ -2436,6 +2498,7 @@ body {
 .gift-account {
     width: 100%;
     padding: 2% 0;
+    margin-top: 10%;
 
     text-align: center;
     flex-shrink: 0;
@@ -2901,7 +2964,7 @@ body {
     aspect-ratio: 9 / 16;
     margin: 0 auto;
 
-    background-image: url("../assets/frames/main.jpeg");
+    background-image: url("../assets/frames/cover.jpeg");
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -2918,7 +2981,7 @@ body {
 .page-14-content {
     position: absolute;
 
-    top: 10%;
+    top: 7%;
     left: 12%;
 
     width: 76%;
@@ -2971,39 +3034,6 @@ body {
     color: #692F40;
 }
 
-
-.closing-divider {
-    width: 45%;
-    height: 1px;
-
-    background: #B08D57;
-    opacity: 0.8;
-
-    margin: 8% auto;
-}
-
-
-/* =========================================
-   CLOSING MESSAGE
-========================================= */
-
-.closing-message {
-    width: 94%;
-}
-
-
-.closing-message p {
-    font-family: 'EB Garamond', serif;
-    font-size: 3.4cqw;
-    font-weight: 400;
-
-    line-height: 1.7;
-    text-align: center;
-
-    color: #692F40;
-}
-
-
 /* =========================================
    CLOSING COUPLE
 ========================================= */
@@ -3015,7 +3045,7 @@ body {
     flex-direction: column;
     align-items: center;
 
-    margin-top: 13%;
+    margin-top: 5%;
 }
 
 

@@ -144,7 +144,7 @@ loadGuestName();
 function updateCountdown() {
 
     const weddingDate =
-        new Date("2027-07-07T23:55:00+07:00").getTime();
+        new Date("2027-07-25T10:00:00+07:00").getTime();
 
     const now = new Date().getTime();
     const distance = weddingDate - now;
