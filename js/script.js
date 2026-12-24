@@ -1,4 +1,5 @@
 
+
 /* =========================================
    1. OPEN INVITATION BUTTON + MUSIC
 ========================================= */
@@ -38,23 +39,23 @@ const musicIcon = document.getElementById("musicIcon");
 
 if (musicToggle && weddingMusic && musicIcon) {
 
-    // Kondisi awal: musik belum diputar
+    // KONDISI AWAL
     musicIcon.textContent = "♫";
     musicToggle.setAttribute("aria-label", "Putar musik");
 
-    // Saat musik mulai diputar
+    // SAAT MUSIK DIPUTAR
     weddingMusic.addEventListener("play", function () {
-        musicIcon.textContent = "Pause";
+        musicIcon.textContent = "OFF";
         musicToggle.setAttribute("aria-label", "Jeda musik");
     });
 
-    // Saat musik dijeda
+    // SAAT MUSIK DIJEDA
     weddingMusic.addEventListener("pause", function () {
         musicIcon.textContent = "♫";
         musicToggle.setAttribute("aria-label", "Putar musik");
     });
 
-    // Tombol Play / Pause
+    // TOMBOL PLAY / PAUSE
     musicToggle.addEventListener("click", function () {
 
         if (weddingMusic.paused) {
@@ -72,6 +73,7 @@ if (musicToggle && weddingMusic && musicIcon) {
     });
 
 }
+
 
 
 /* =========================================
@@ -758,3 +760,45 @@ giftCopyButtons.forEach((button) => {
     });
 
 });
+
+/* =========================================
+   9. GLOBAL PAGE - REVEAL ON SCROLL
+========================================= */
+
+const invitationPages = document.querySelectorAll("main > section");
+
+if ("IntersectionObserver" in window) {
+
+    const pageObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("page-reveal-active");
+
+            } else {
+
+                entry.target.classList.remove("page-reveal-active");
+
+            }
+
+        });
+
+    }, {
+        root: null,
+        rootMargin: "-35% 0px -35% 0px",
+        threshold: 0
+    });
+
+    invitationPages.forEach((page) => {
+        pageObserver.observe(page);
+    });
+
+} else {
+
+    invitationPages.forEach((page) => {
+        page.classList.add("page-reveal-active");
+    });
+
+}

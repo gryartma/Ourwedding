@@ -25,45 +25,77 @@
 
     <main>
 
-        <!-- =====================================
-             PAGE 1 : COVER
-        ====================================== -->
+        
+<!-- =====================================
+     PAPER INK TEXTURE FILTER
+====================================== -->
 
-        <section class="cover-page" id="page-1">
+<svg xmlns="http://www.w3.org/2000/svg"
+     class="paper-filter-defs"
+     aria-hidden="true">
 
-            <div class="cover-content">
+    <filter id="inkAbsorption"
+            x="-5%" y="-5%"
+            width="110%" height="110%">
 
-                <!-- WEDDING TITLE -->
-                <div class="cover-title">
-                    <span>THE</span>
-                    <h2>WEDDING</h2>
-                    <span>OF</span>
-                </div>
+        <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.75"
+            numOctaves="2"
+            seed="12"
+            result="noise"/>
 
-                <!-- COUPLE NAMES -->
-                <div class="couple-names">
+        <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="0.35"
+            xChannelSelector="R"
+            yChannelSelector="G"/>
 
-                    <h1>Amalia Luthfi K.</h1>
+    </filter>
+</svg>
 
-                    <span class="ampersand">and</span>
 
-                    <h1>Gerry Aria R.</h1>
+<!-- =====================================
+     PAGE 1 : COVER
+====================================== -->
 
-                </div>
+<section class="cover-page" id="page-1">
 
-                <!-- WEDDING DATE -->
-                <p class="cover-date">
-                    25 · 07 · 2027
-                </p>
+    <div class="cover-content">
 
-                <!-- OPEN INVITATION BUTTON -->
-                <button class="open-invitation" id="open-invitation">
-                    BUKA UNDANGAN
-                </button>
+        <!-- WEDDING TITLE -->
+        <div class="cover-title">
+            <span>THE</span>
+            <h2>WEDDING</h2>
+            <span>OF</span>
+        </div>
 
-            </div>
+        <!-- COUPLE NAMES -->
+        <div class="couple-names">
 
-        </section>
+            <h1>Amalia Luthfi Krisdanti</h1>
+
+            <span class="ampersand">&</span>
+
+            <h1>Gerry Aria Rotama</h1>
+
+        </div>
+
+        <!-- WEDDING DATE -->
+        <p class="cover-date">
+            25 · 07 · 2027
+        </p>
+
+        <!-- OPEN INVITATION BUTTON -->
+        <button class="open-invitation" id="open-invitation">
+            BUKA UNDANGAN
+        </button>
+
+    </div>
+
+</section>
+
 
 
         
@@ -199,7 +231,7 @@
                     </p>
 
                     <p class="couple-description">
-                        Dengan bahagia, kami ingin memperkenalkan diri dan keluarga yang menjadi bagian penting dalam kehidupan kami.
+                        izinkan kami memperkenalkan dua insan yang akan mengawali babak baru dalam kehidupan.
                     </p>
 
                 </div>
@@ -257,7 +289,7 @@
                     </h3>
 
                     <p class="groom-parents">
-                        Putra Pertama dari Bapak Rohadi Hendarta A.Md.Kep. dan Ibu Sapnjiah A.Md.Keb.
+                        Putra Pertama dari Bapak Ns. Rohadi Hendarta, S.Tr.Kep dan Ibu Sapnjiah A.Md.Keb.
                     </p>
 
                 </div>
@@ -407,6 +439,7 @@
 
 </section>
 
+
 <!-- =========================================
      PAGE 7 : WEDDING EVENT
 ========================================= -->
@@ -424,31 +457,51 @@
         <div class="event-details">
 
             <div class="event-item">
-                <h3>Akad Nikah</h3>
+                <h3>AKAD</h3>
                 <p class="event-time">09.00 WIB</p>
             </div>
 
             <div class="event-divider"></div>
 
             <div class="event-item">
-                <h3>Resepsi</h3>
+                <h3>RESEPSI</h3>
                 <p class="event-time">15.00 WIB</p>
             </div>
 
         </div>
 
-        <div class="event-location">
-            <p>Lokasi Acara</p>
-            <span>Informasi lokasi menyusul</span>
+<div class="event-location">
+    <p>Lokasi Acara</p>
+    <span>Joglo Adyatma, Daerah Istimewa Yogyakarta</span>
 
-            <a href="#" class="event-map-button" aria-disabled="true">
-                Petunjuk Lokasi
-            </a>
+    <a href="https://www.google.com/maps/place/Joglo+Adyatma+%2B50/@-7.8057978,110.3335054,840m/data=!3m1!1e3!4m6!3m5!1s0x2e7a571c9e1345d7:0x373db5dc8c323732!8m2!3d-7.8050542!4d110.3327196!16s%2Fg%2F11fjs8xhdk?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+       class="event-map-button"
+       target="_blank"
+       rel="noopener noreferrer">
+        Petunjuk Lokasi
+    </a>
+
+            <div class="event-dresscode">
+                <p>Dress code (opsional)</p>
+
+                <div class="dresscode-colors">
+                    <span class="dresscode-dot dresscode-cream"
+                          aria-label="Cream"></span>
+
+                    <span class="dresscode-dot dresscode-brown"
+                          aria-label="Cokelat"></span>
+
+                    <span class="dresscode-dot dresscode-pink"
+                          aria-label="Pink"></span>
+                </div>
+            </div>
+
         </div>
 
     </div>
-   
+
 </section>
+
 
 
 <!-- =========================================
@@ -560,9 +613,9 @@
 
         <!-- JUDUL -->
         <div class="rsvp-heading">
-            <p>Konfirmasi Kehadiran</p>
+            <p>KONFIRMASI KEHADIRAN</p>
             <span>
-                Merupakan suatu kehormatan bagi kami apabila anda berkenan hadir.
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadirmemberikan doa restu, serta turut menjadi bagian dari hari istimewa yang telah kami nantikan.
             </span>
         </div>
 
@@ -642,7 +695,7 @@
 
             <p>wedding wishes</p>
 
-            <h2>UCAPAN & DOA</h2>
+            <h2>UCAPAN dan DOA</h2>
 
             <span>
                 Tuliskan doa dan harapan terbaik untuk perjalanan baru kami.
@@ -678,7 +731,7 @@
                 <div class="wishes-field">
 
                     <label for="wishesMessage">
-                        Ucapan & Doa
+                        Ucapan dan Doa
                     </label>
 
                     <textarea
@@ -718,7 +771,7 @@
 
             <div class="wishes-list-heading">
 
-                <h3>Doa & Harapan</h3>
+                <h3>Doa dan Harapan</h3>
 
                 <p>
                     Doa baik dari keluarga dan sahabat menjadi bagian indah dari hari kami.
@@ -852,7 +905,7 @@
 <div class="camera-action">
 
     <a
-        href="https://gryartma.github.io/wedding-invitation/camera.html"
+        href="./camera.html"
         class="camera-button"
         target="_blank"
         rel="noopener noreferrer"
@@ -919,8 +972,7 @@
             </p>
 
         </div>
-
-    </div>
+</div>
 </section>
 
 </main>
@@ -931,11 +983,55 @@
 </button>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="weddingMusic" loop>
+<audio id="weddingMusic" loop autoplay playsinline>
     <source src="assets/music/wedding-song.mp3" type="audio/mpeg">
 </audio>
+
 <!-- JAVASCRIPT -->
 <script src="js/script.js"></script>
+
+<!-- GLOBAL PAPER INK TEXTURE -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true"
+     width="0"
+     height="0"
+     style="position:absolute; overflow:hidden">
+
+    <filter id="global-paper-ink"
+            x="-10%"
+            y="-10%"
+            width="120%"
+            height="120%"
+            color-interpolation-filters="sRGB">
+
+        <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.8"
+            numOctaves="2"
+            seed="12"
+            result="ink-grain"/>
+
+        <feColorMatrix
+            in="ink-grain"
+            type="saturate"
+            values="0"
+            result="mono-grain"/>
+
+        <feComponentTransfer in="mono-grain">
+            <feFuncA type="table" tableValues="0.15 0.65"/>
+        </feComponentTransfer>
+
+        <feComposite
+            in2="SourceAlpha"
+            operator="in"
+            result="grain-inside-text"/>
+
+        <feBlend
+            in="SourceGraphic"
+            in2="grain-inside-text"
+            mode="multiply"/>
+    </filter>
+</svg>
 
 </body>
 </html>
