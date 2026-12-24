@@ -33,6 +33,7 @@ html {
     scroll-behavior: smooth;
 }
 
+
 body {
     background-color: #ffe5db;
     font-family: 'EB Garamond', serif;
@@ -743,7 +744,8 @@ background-repeat: no-repeat;
 .couple-description {
     width: 100%;
 
-    font-family: 'EB Garamond', italic;
+    font-family: 'EB Garamond', serif;
+font-style: italic;
     font-size: 2cqw;
     font-weight: 500;
 
@@ -3326,4 +3328,15 @@ main > section.page-reveal-active :is(
     to {
         opacity: 1;
     }
+}
+/* =========================================
+   PAPER FILTER - HIDDEN DEFINITIONS
+========================================= */
+
+.paper-filter-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
 }
